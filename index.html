@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposal Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease;
+        }
+
+        .page.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Page 1 - Simple White */
+        #page1 {
+            background: white;
+            text-align: center;
+        }
+
+        #page1 h1 {
+            font-size: clamp(2rem, 8vw, 4rem);
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            margin: 10px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            min-width: 120px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-yes {
+            background: #ff6b9d;
+            color: white;
+        }
+
+        .btn-yes:hover {
+            background: #ff4d82;
+        }
+
+        .btn-no {
+            background: #ddd;
+            color: #666;
+        }
+
+        .btn-no:hover {
+            background: #ccc;
+        }
+
+        .btn-mm {
+            background: #ff6b9d;
+            color: white;
+        }
+
+        .btn-mm:hover {
+            background: #ff4d82;
+        }
+
+        .btn-illa {
+            background: #ddd;
+            color: #666;
+        }
+
+        .btn-illa:hover {
+            background: #ccc;
+        }
+
+        #no-response {
+            display: none;
+            font-size: 1.5rem;
+            color: #ff6b9d;
+            margin-top: 2rem;
+            font-weight: 500;
+        }
+
+        /* Page 2 - Romantic Gradient */
+        #page2 {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            color: #333;
+            text-align: center;
+            overflow-y: auto;
+            padding: 20px;
+            justify-content: flex-start;
+            padding-top: 100px;
+        }
+
+        #page2 h1 {
+            font-size: clamp(1.8rem, 6vw, 3rem);
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #d63384;
+        }
+
+        .timed-text {
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            margin: 3rem 0;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .timed-text.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .end-content {
+            margin-top: 5rem;
+            padding: 2rem;
+        }
+
+        .condition-text {
+            font-size: clamp(1.1rem, 3.5vw, 1.5rem);
+            margin: 2rem 0;
+            line-height: 1.6;
+        }
+
+        /* Page 3 - Proposal */
+        #page3 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        #page3 h1 {
+            font-size: clamp(2rem, 8vw, 4rem);
+            margin-bottom: 2rem;
+        }
+
+        #proposal-text {
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            max-width: 90%;
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 480px) {
+            .btn {
+                padding: 12px 24px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1 -->
+    <div id="page1" class="page active">
+        <h1>Is it Dhikshika?</h1>
+        <button class="btn btn-yes" onclick="handleYes()">Yes</button>
+        <button class="btn btn-no" onclick="handleNo()">No</button>
+        <div id="no-response">Madam neenga tha nu therium ennaku</div>
+    </div>
+
+    <!-- Page 2 -->
+    <div id="page2" class="page">
+        <h1>MADAM ORU GOOD NEWS</h1>
+        
+        <div id="timer1" class="timed-text">
+            oru valiya unga moon 🌕 ku suthi vara oru world 🌍 kedachitaga
+        </div>
+        
+        <div id="timer2" class="timed-text">
+            Ungaluku tha na avagala first katanum nu nenaikura … So can you please scroll
+        </div>
+        
+        <div class="end-content">
+            <div class="condition-text">
+                En Angel la pakkanum na oru condition…<br>
+                Avaga Azhaga pathu neenga poramai pada kudathu
+            </div>
+            <button class="btn btn-mm" onclick="handleMm()">Mm</button>
+            <button class="btn btn-illa" onclick="handleIlla()">Illa na pakkala</button>
+            <div id="illa-response" style="display: none; margin-top: 2rem; color: #d63384; font-size: 1.3rem; font-weight: 600;">
+                Aprm yen madam ivalo scroll panniga
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3 -->
+    <div id="page3" class="page">
+        <h1>❤️ WILL YOU MARRY ME? ❤️</h1>
+        <div id="proposal-text">
+            Dhikshika, from the moment I met you, you've been my world. 
+            Will you make me the happiest person alive and marry me?
+        </div>
+    </div>
+
+    <script>
+        let timer1Active = false;
+        let timer2Active = false;
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function handleYes() {
+            showPage('page2');
+            // Start timers after Page 2 is visible
+            setTimeout(() => {
+                startPage2Timers();
+            }, 500);
+        }
+
+        function handleNo() {
+            document.getElementById('no-response').style.display = 'block';
+            document.querySelector('#page1 .btn').style.display = 'none';
+        }
+
+        function handleMm() {
+            showPage('page3');
+        }
+
+        function handleIlla() {
+            document.getElementById('illa-response').style.display = 'block';
+        }
+
+        function startPage2Timers() {
+            // Timer 1: 15 seconds
+            setTimeout(() => {
+                document.getElementById('timer1').classList.add('show');
+                timer1Active = true;
+            }, 15000);
+
+            // Timer 2: 30 seconds (15 + 15)
+            setTimeout(() => {
+                document.getElementById('timer2').classList.add('show');
+                timer2Active = true;
+            }, 30000);
+        }
+
+        // Prevent body scroll, only allow page2 scroll
+        document.addEventListener('DOMContentLoaded', () => {
+            document.body.style.overflow = 'hidden';
+        });
+    </script>
+</body>
+</html>
